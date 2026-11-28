@@ -302,7 +302,11 @@ async function main() {
         capabilities: {
           hasWallpaper,
           hasShader,
-          shaderProfiles: hasShader ? ['eco', 'balanced', 'ultra'] : [],
+          shaderProfiles: hasShader
+            ? Array.isArray(tokens?.atmosphere?.shader?.profiles) && tokens.atmosphere.shader.profiles.length > 0
+              ? tokens.atmosphere.shader.profiles
+              : ['eco', 'balanced']
+            : [],
           wcagGrade: computeWcagGrade(validation.contrast),
         },
         download: {
