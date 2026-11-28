@@ -24,7 +24,7 @@ description:
 - `repo` (**required**): Public GitHub repository `owner/repo`.
 - `subpath` (optional, default `.`): Subdirectory inside a monorepo containing `manifest.json` + `tokens.json`.
 - `track` (optional, default `releases`): `releases` tracks your latest SemVer GitHub Release/Tag (falling back to default branch if no release exists yet); `branch` always tracks your default branch.
-- `description.en` / `description.zh` (optional): Short single-line summary (falls back to `manifest.json#subtitle`).
+- `description.en` & `description.zh` (**required**): Bilingual single-line summaries (`<= 240` chars each) displayed in both English and Chinese views of Kiseki Gallery, CLI, and TUI.
 
 ### Automated Gate (No Waiting Period, Loose Content Review)
 
