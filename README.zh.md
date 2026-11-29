@@ -35,6 +35,7 @@ kiseki theme update --all
 
 <!-- BEGIN THEMES -->
 - [`@zzstar101/eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — 特務機関 NERV 初号機 · 紫绿战术蓝图配色、初号机矢量线稿壁纸与 A.T. 立场动态 Shader。
+- [**八奈见杏菜** (`@zzstar101/yanami-anna`)](https://github.com/zzstar101/kiseki-theme-yanami-anna/tree/HEAD/theme) (zzstar101/kiseki-theme-yanami-anna) — 败犬蓝夏 · 八奈见杏菜深蓝波子汽水、实时上升气泡 Shader 与 4K 吃货物语（Pi 精调）。
 <!-- END THEMES -->
 
 ## 免责声明与下架申诉

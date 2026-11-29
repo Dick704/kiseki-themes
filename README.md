@@ -35,6 +35,7 @@ Or press `Tab` inside `kiseki` (interactive TUI) to browse and install live.
 
 <!-- BEGIN THEMES -->
 - [`@zzstar101/eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — EVANGELION TEST TYPE UNIT-01 — violet armour & neon lime HUD blueprint with AT-Field resonance shader.
+- [**Yanami Anna** (`@zzstar101/yanami-anna`)](https://github.com/zzstar101/kiseki-theme-yanami-anna/tree/HEAD/theme) (zzstar101/kiseki-theme-yanami-anna) — Yanami Anna — deep cerulean summer, rising soda bubbles & 4K losing-heroine charm (Pi tuned).
 <!-- END THEMES -->
 
 ## Disclaimer & Takedown
