@@ -34,7 +34,7 @@ kiseki theme update --all
 ## 已收录主题
 
 <!-- BEGIN THEMES -->
-- [`eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — 特務機関 NERV 初号機 · 紫绿战术蓝图配色、初号机矢量线稿壁纸与 A.T. 立场动态 Shader。
+- [`@zzstar101/eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — 特務機関 NERV 初号機 · 紫绿战术蓝图配色、初号机矢量线稿壁纸与 A.T. 立场动态 Shader。
 <!-- END THEMES -->
 
 ## 免责声明与下架申诉
