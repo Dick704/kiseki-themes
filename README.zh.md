@@ -36,6 +36,7 @@ kiseki theme update --all
 <!-- BEGIN THEMES -->
 - [`@iris-change/haavk-babel`](https://github.com/Iris-change/haavk-babel/tree/HEAD/haavk-babel) (Iris-change/haavk-babel) — 冰青与洋红勾勒暗夜巴别塔，露娜侦察箭划过全息塔顶。
 - [`@iris-change/haavk-relink-light`](https://github.com/Iris-change/haavk-babel/tree/HEAD/haavk-relink-light) (Iris-change/haavk-babel) — 钛白底色搭配钴蓝建筑蓝图，露娜侦察箭掠过实验室视野。
+- [**明日香** (`@zzstar101/asuka-langley`)](https://github.com/zzstar101/kiseki-theme-asuka-langley/tree/HEAD/theme) (zzstar101/kiseki-theme-asuka-langley) — 弐号機 明日香 · 绯红流光、碧蓝星瞳、4K 右下角构图壁纸、三档实时棱镜 Shader 与 EVA 明朝体。
 - [`@zzstar101/eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — 特務機関 NERV 初号機 · 紫绿战术蓝图配色、初号机矢量线稿壁纸与 A.T. 立场动态 Shader。
 - [**八奈见杏菜** (`@zzstar101/yanami-anna`)](https://github.com/zzstar101/kiseki-theme-yanami-anna/tree/HEAD/theme) (zzstar101/kiseki-theme-yanami-anna) — 败犬蓝夏 · 八奈见杏菜深蓝波子汽水、实时上升气泡 Shader 与 4K 吃货物语（Pi 精调）。
 <!-- END THEMES -->
