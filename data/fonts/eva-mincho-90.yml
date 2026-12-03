@@ -1,0 +1,15 @@
+id: eva-mincho-90
+displayName: "EVA Mincho 90"
+license: OFL-1.1
+licenseUrl: https://raw.githubusercontent.com/zzstar101/eva-mincho-90/main/OFL.txt
+upstreamRepo: zzstar101/eva-mincho-90
+version: "1.0.0"
+tag: v1.0.0
+core: false
+rawFiles: ["EVAMincho90-Regular.otf"]
+filenamePattern: "^EVAMincho90-Regular\\.otf$"
+families:
+  macos: ["EVA Mincho 90"]
+  windows: ["EVA Mincho 90"]
+  linux: ["EVA Mincho 90"]
+postScriptNames: ["EVAMincho90-Regular"]
