@@ -40,7 +40,11 @@ kiseki theme update --all
 - [**奶娃 · 天眼** (`@iris-change/neva-tianyan`)](https://github.com/Iris-change/neva-themes/tree/HEAD/neva-tianyan) (Iris-change/neva-themes) — 奶娃躺在群山间的射电望远镜里，静态壁纸搭配暖黄色提示符和银灰色文字。
 - [**奶娃 · 云海** (`@iris-change/neva`)](https://github.com/Iris-change/neva-themes/tree/HEAD/neva) (Iris-change/neva-themes) — 金色奶娃浮出云海，暖金提示符搭配橄榄绿语法高亮。
 - [**明日香** (`@zzstar101/asuka-langley`)](https://github.com/zzstar101/kiseki-theme-asuka-langley/tree/HEAD/theme) (zzstar101/kiseki-theme-asuka-langley) — 弐号機 明日香 · 绯红流光、碧蓝星瞳、4K 右下角构图壁纸、三档实时棱镜 Shader 与 EVA 明朝体。
+- [**波奇酱 · 暖冬** (`@zzstar101/bocchi-winter`)](https://github.com/zzstar101/kiseki-theme-bocchi-winter/tree/HEAD/theme) (zzstar101/kiseki-theme-bocchi-winter) — 后藤独 暖冬 · 樱粉毛毯、冬夜窗雪三档跨端 Shader、蓝金星瞳与 Coding Agent 双栖支持。
 - [`@zzstar101/eva-unit01`](https://github.com/zzstar101/kiseki-theme-eva-unit01/tree/HEAD/theme) (zzstar101/kiseki-theme-eva-unit01) — 特務機関 NERV 初号機 · 紫绿战术蓝图配色、初号机矢量线稿壁纸与 A.T. 立场动态 Shader。
+- [**芙莉莲 · 苍月草** (`@zzstar101/frieren-bluemoon`)](https://github.com/zzstar101/kiseki-theme-frieren-bluemoon/tree/HEAD/theme) (zzstar101/kiseki-theme-frieren-bluemoon) — 葬送的芙莉莲 · 晴空苍月草、飘落花瓣与红宝石流光三档 Shader 浅色双栖主题。
+- [**牧濑红莉栖 · 暮色** (`@zzstar101/makise-kurisu`)](https://github.com/zzstar101/kiseki-theme-makise-kurisu/tree/HEAD/theme) (zzstar101/kiseki-theme-makise-kurisu) — 牧濑红莉栖 暮色 · 秋叶原暮色余晖、绯栗发丝、灰蓝星瞳、4K 右下角壁纸、跨端三档动态光影 Shader 与全栈 Coding Agent 双栖主题。
+- [**绫波丽** (`@zzstar101/rei-ayanami`)](https://github.com/zzstar101/kiseki-theme-rei-ayanami/tree/HEAD/theme) (zzstar101/kiseki-theme-rei-ayanami) — 零号機 绫波丽 · 雪瓷蓝墨线稿浅色双栖主题、4K 超分右上锚定壁纸、朗基努斯之枪×满月 Logo、三档实时泼墨 Shader 与 EVA 明朝体。
 - [**八奈见杏菜** (`@zzstar101/yanami-anna`)](https://github.com/zzstar101/kiseki-theme-yanami-anna/tree/HEAD/theme) (zzstar101/kiseki-theme-yanami-anna) — 败犬蓝夏 · 八奈见杏菜深蓝波子汽水、实时上升气泡 Shader 与 4K 吃货物语（Pi 精调）。
 <!-- END THEMES -->
 
