@@ -52,4 +52,4 @@ Or press `Tab` inside `kiseki` (interactive TUI) to browse and install live.
 
 ## Disclaimer & Takedown
 
-This registry indexes third-party public GitHub repositories. Each theme author is solely responsible for the assets and licenses declared in their repository (`LICENSE` & `CREDITS.md`). Rights holders may request immediate index & thumbnail removal via the [Takedown Issue Template](.github/ISSUE_TEMPLATE/takedown.yml).
+The registry automatically mirrors validated GitHub archives, including wallpapers, to Cloudflare R2. Downloads fall back to the same GitHub commit if the mirror fails. Authors remain responsible for their assets and licenses (`LICENSE` and `CREDITS.md`). Rights holders may request removal of the listing, mirrored archives and thumbnails via the [Takedown Issue Template](.github/ISSUE_TEMPLATE/takedown.yml).

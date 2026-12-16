@@ -108,6 +108,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROBE_ALL: ${{ inputs.probe_all && '1' || '' }}
           PROBE_TARGET_REPO: ${{ inputs.target_repo || '' }}
+          MIRROR_ARCHIVES: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && '1' || '0' }}
         run: |
           node scripts/probe-themes.mjs
           echo "probed=1" >> "$GITHUB_OUTPUT"
@@ -115,12 +116,6 @@ jobs:
       - name: Build minified index.json and updates.json
         run: node scripts/build-index.mjs
 
-      - name: Save sharded caches
-        if: steps.probe.outputs.probed == '1'
-        uses: actions/cache/save@v4
-        with:
-          path: data/probe-state.json
-          key: probe-state-v1-${{ github.run_id }}
       - if: steps.probe.outputs.probed == '1'
         uses: actions/cache/save@v4
         with:
@@ -152,6 +147,12 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not configured; skipping R2 upload."
             exit 0
           fi
+          if [ -d dist/r2-assets/archives ]; then
+            for f in dist/r2-assets/archives/*.tar.gz; do
+              [ -f "$f" ] || continue
+              npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/archives/$(basename "$f")" --file "$f" --content-type "application/gzip" --cache-control "public, max-age=31536000, immutable" --remote
+            done
+          fi
           npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/index.json" --file dist/index.json --content-type "application/json; charset=utf-8" --remote
           npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/index.json.sha256" --file dist/index.json.sha256 --content-type "text/plain; charset=utf-8" --remote
           npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/updates.json" --file dist/updates.json --content-type "application/json; charset=utf-8" --remote
@@ -171,17 +172,23 @@ jobs:
               npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/thumbs/$(basename "$f")" --file "$f" --content-type "image/webp" --remote
             done
           fi
-          if [ -d dist/r2-assets/archives ]; then
-            for f in dist/r2-assets/archives/*.tar.gz; do
-              [ -f "$f" ] || continue
-              npx --yes wrangler@4 r2 object put "${R2_BUCKET}/gallery/archives/$(basename "$f")" --file "$f" --content-type "application/gzip" --remote
-            done
-          fi
+
+      - name: Save probe state after archive publication
+        if: steps.probe.outputs.probed == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: data/probe-state.json
+          key: probe-state-v1-${{ github.run_id }}
+
+      - name: Prepare fallback metadata without R2 assets
+        run: |
+          mkdir -p dist/pages
+          cp dist/*.json dist/*.sha256 dist/pages/
 
       - name: Deploy fallback index to GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist/pages
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}

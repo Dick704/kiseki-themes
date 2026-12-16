@@ -12,15 +12,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { readAllEntries } from './lib/entries.mjs';
 
-const rootDir = process.cwd();
 const ghToken = process.env.GITHUB_TOKEN || '';
-const kisekiBin = process.env.KISEKI_BIN || 'kiseki';
 const targetRepo = (process.env.PROBE_TARGET_REPO || '').trim();
 const statsUrl = process.env.GALLERY_STATS_URL || 'https://dl.kisekiterm.dev/gallery/stats.json';
 const cdnOrigin = (process.env.GALLERY_CDN_ORIGIN || 'https://dl.kisekiterm.dev').replace(/\/+$/, '');
-const outAssetsDir = path.join(rootDir, 'dist', 'r2-assets');
 
 function readJson(p, fallback) {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback;
@@ -139,7 +137,16 @@ async function fetchDownloadStats(existing) {
   return existing;
 }
 
-async function main() {
+function validateTheme(themeDir) {
+  const kisekiBin = process.env.KISEKI_BIN || 'kiseki';
+  const output = execFileSync(kisekiBin, ['theme', 'validate', themeDir, '--json'], {
+    encoding: 'utf8',
+  });
+  return JSON.parse(output);
+}
+
+export async function probeThemes(rootDir, { validate = validateTheme, mirrorArchives = true } = {}) {
+  const outAssetsDir = path.join(rootDir, 'dist', 'r2-assets');
   const allEntries = readAllEntries(rootDir);
   const probeState = readJson(path.join(rootDir, 'data', 'probe-state.json'), {});
   const starsCache = readJson(path.join(rootDir, 'data', 'stars.json'), {});
@@ -211,7 +218,8 @@ async function main() {
     }
 
     const prev = probeState[key];
-    if (prev && prev.commit === commit && !process.env.PROBE_ALL) {
+    const needsMirror = mirrorArchives && !prev?.download?.r2Mirrored;
+    if (prev?.commit === commit && !needsMirror && !process.env.PROBE_ALL) {
       syncStatus.entries[key] = { status: 'unchanged', commit };
       continue;
     }
@@ -239,10 +247,7 @@ async function main() {
           ? path.join(unpackDir, stripPrefix)
           : path.join(unpackDir, stripPrefix, entry.subpath);
 
-      const validationRaw = execFileSync(kisekiBin, ['theme', 'validate', themeDir, '--json'], {
-        encoding: 'utf8',
-      });
-      const validation = JSON.parse(validationRaw);
+      const validation = validate(themeDir);
       if (!validation.valid) {
         throw new Error('kiseki theme validate returned invalid');
       }
@@ -271,13 +276,10 @@ async function main() {
         }
       }
 
-      // Mirror wallpaper-free themes directly into R2 archives for fast direct downloads.
-      let mirrorArchive = false;
-      if (!hasWallpaper && manifest?.provenance?.wallpaperOrigin === 'none') {
+      if (mirrorArchives) {
         const destArchive = path.join(outAssetsDir, 'archives', `${entry.storageKey}-${commit}.tar.gz`);
         fs.mkdirSync(path.dirname(destArchive), { recursive: true });
         fs.writeFileSync(destArchive, tarBuf);
-        mirrorArchive = true;
       }
 
       const descEn = entry.description?.en || manifest.subtitleI18n?.en || manifest.subtitle || '';
@@ -328,7 +330,7 @@ async function main() {
           sha256,
           bytes: tarBuf.length,
           stripPrefix,
-          r2Mirrored: mirrorArchive,
+          r2Mirrored: mirrorArchives,
         },
         preview: {
           thumbUrl,
@@ -357,7 +359,9 @@ async function main() {
   writeJson(path.join(rootDir, 'dist', 'sync-status.json'), syncStatus);
 }
 
-main().catch((err) => {
-  console.error(`✗ probe-themes failed: ${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  probeThemes(process.cwd(), { mirrorArchives: process.env.MIRROR_ARCHIVES !== '0' }).catch((err) => {
+    console.error(`✗ probe-themes failed: ${err.message}`);
+    process.exit(1);
+  });
+}

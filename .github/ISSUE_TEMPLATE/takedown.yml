@@ -1,13 +1,13 @@
 name: Takedown / Copyright Report
-description: Request immediate removal of a theme entry & cached thumbnail from Kiseki Gallery
+description: Request removal of a theme listing, mirrored archives and thumbnails from Kiseki Gallery
 title: "[Takedown] "
 labels: ["takedown"]
 body:
   - type: markdown
     attributes:
       value: |
-        Kiseki Gallery indexes third-party public GitHub repositories.
-        If an indexed entry infringes your copyright or violates community guidelines, provide the details below and maintainers will remove its index entry and cached thumbnail promptly.
+        Kiseki Gallery indexes public GitHub repositories and mirrors validated archives, including wallpapers.
+        If a theme infringes your copyright or violates community guidelines, provide the details below so maintainers can remove its listing, mirrored archives and cached thumbnails.
   - type: input
     id: theme_id
     attributes:

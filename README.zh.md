@@ -52,4 +52,4 @@ kiseki theme update --all
 
 ## 免责声明与下架申诉
 
-本注册表仅索引第三方公开 GitHub 仓库。各主题作者需自行对仓库内声明的素材与许可证（`LICENSE` 与 `CREDITS.md`）负责。版权方可通过 [Takedown Issue 模板](.github/ISSUE_TEMPLATE/takedown.yml) 申请立即移除索引与缩略图。
+本注册表自动将通过校验的 GitHub 归档（含壁纸）镜像到 Cloudflare R2，下载失败时回退到 GitHub 的同一提交。各主题作者仍需对素材与许可证（`LICENSE` 与 `CREDITS.md`）负责。版权方可通过 [Takedown Issue 模板](.github/ISSUE_TEMPLATE/takedown.yml) 申请移除索引条目、镜像归档与缩略图。
